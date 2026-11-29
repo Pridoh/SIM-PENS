@@ -204,11 +204,11 @@ static void menuDataMahasiswa(void) {
         pilih = bacaInt("Pilih menu: ", 0, 5);
 
         switch (pilih) {
-            case 1: tambahMahasiswa(); break;
+            case 1: tambahMahasiswa(); jeda(); break;
             case 2: bersihLayar(); judul("DAFTAR MAHASISWA"); tampilMahasiswa(); jeda(); break;
-            case 3: cariMahasiswa(); break;
-            case 4: ubahMahasiswa(); break;
-            case 5: hapusMahasiswa(); break;
+            case 3: bersihLayar(); judul("CARI MAHASISWA"); cariMahasiswa(); jeda(); break;
+            case 4: ubahMahasiswa(); jeda(); break;
+            case 5: hapusMahasiswa(); jeda(); break;
         }
     } while (pilih != 0);
 }
@@ -227,11 +227,11 @@ static void menuDataMatkul(void) {
         pilih = bacaInt("Pilih menu: ", 0, 5);
 
         switch (pilih) {
-            case 1: tambahMatkul(); break;
+            case 1: tambahMatkul(); jeda(); break;
             case 2: bersihLayar(); judul("DAFTAR MATA KULIAH"); tampilMatkul(); jeda(); break;
             case 3: bersihLayar(); judul("CARI MATA KULIAH"); cariMatkul(); jeda(); break;
-            case 4: ubahMatkul(); break;
-            case 5: hapusMatkul(); break;
+            case 4: ubahMatkul(); jeda(); break;
+            case 5: hapusMatkul(); jeda(); break;
         }
     } while (pilih != 0);
 }
