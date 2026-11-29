@@ -14,11 +14,17 @@ static int mengandung(const char tumpukan[], const char jarum[]) {
     return strstr(a, b) != NULL;
 }
 
-/* Mengembalikan indeks mata kuliah dengan kode tertentu, atau -1 jika tidak ada */
+/* Mengembalikan indeks mata kuliah dengan kode tertentu, atau -1 jika tidak ada.
+ * Perbandingan tidak membedakan huruf besar/kecil. */
 int cariIndexMatkul(const char kode[]) {
+    char a[16], b[16];
     int i;
+
+    if (strlen(kode) >= sizeof(b)) return -1;
+    keHurufKecil(kode, b);
     for (i = 0; i < jumlahMatkul; i++) {
-        if (strcmp(kodeMatkul[i], kode) == 0) return i;
+        keHurufKecil(kodeMatkul[i], a);
+        if (strcmp(a, b) == 0) return i;
     }
     return -1;
 }
@@ -34,6 +40,7 @@ void tambahMatkul(void) {
     }
 
     bacaStringWajib("Kode Mata Kuliah : ", kodeBaru, sizeof(kodeBaru));
+    keHurufBesar(kodeBaru);
     if (cariIndexMatkul(kodeBaru) != -1) {
         printf("Gagal: Kode %s sudah terdaftar (duplikat).\n", kodeBaru);
         return;
@@ -79,6 +86,7 @@ void cariMatkul(void) {
 
     if (pilih == 1) {
         bacaStringWajib("Masukkan kode : ", kunci, sizeof(kunci));
+        keHurufBesar(kunci);
         i = cariIndexMatkul(kunci);
         if (i == -1) {
             printf("Mata kuliah dengan kode %s tidak ditemukan.\n", kunci);
@@ -104,6 +112,7 @@ void ubahMatkul(void) {
     int idx;
 
     bacaStringWajib("Masukkan kode yang akan diubah : ", kodeCari, sizeof(kodeCari));
+    keHurufBesar(kodeCari);
     idx = cariIndexMatkul(kodeCari);
     if (idx == -1) {
         printf("Kode %s tidak ditemukan.\n", kodeCari);
@@ -127,6 +136,7 @@ void hapusMatkul(void) {
     int idx, i;
 
     bacaStringWajib("Masukkan kode yang akan dihapus : ", kodeCari, sizeof(kodeCari));
+    keHurufBesar(kodeCari);
     idx = cariIndexMatkul(kodeCari);
     if (idx == -1) {
         printf("Kode %s tidak ditemukan.\n", kodeCari);
