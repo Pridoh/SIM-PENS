@@ -163,6 +163,16 @@ void hapusMahasiswa(void) {
         return;
     }
 
+    /* hapus semua nilai milik NIM ini lebih dulu (telusuri dari belakang) */
+    for (i = jumlahNilai - 1; i >= 0; i--) {
+        if (strcmp(nimNilai[i], nimCari) == 0) {
+            hapusNilaiIndex(i);
+        }
+    }
+
+    /* hapus akun login milik NIM ini */
+    hapusAkun(nimCari);
+
     /* geser SEMUA array paralel satu posisi ke kiri mulai dari idx */
     for (i = idx; i < jumlahMahasiswa - 1; i++) {
         strcpy(nim[i],     nim[i + 1]);
@@ -172,5 +182,6 @@ void hapusMahasiswa(void) {
         ipMhs[i]    = ipMhs[i + 1];
     }
     jumlahMahasiswa--;
+    hitungIP();
     printf("Data mahasiswa berhasil dihapus.\n");
 }

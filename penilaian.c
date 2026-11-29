@@ -437,10 +437,57 @@ void hapusNilaiIndex(int k)
     jumlahNilai--;
 }
 
+/* Bersihkan nilai yang mahasiswa atau mata kuliahnya sudah tidak ada.
+ * Dipakai dari menu Hapus Nilai (pilihan 2). */
+static void bersihkanNilaiTertinggal(void)
+{
+    int k, jumlah = 0;
+
+    for (k = 0; k < jumlahNilai; k++) {
+        if (cariIndexMhs(nimNilai[k]) == -1 ||
+            cariIndexMatkul(kodeNilai[k]) == -1) {
+            jumlah++;
+        }
+    }
+
+    if (jumlah == 0) {
+        printf("  Tidak ada data tertinggal.\n");
+        return;
+    }
+
+    printf("  Ditemukan %d data tertinggal:\n\n", jumlah);
+    garis(79, '-');
+    printf("%-3s %-12s %-7s %6s %-3s\n", "No", "NIM", "Kode", "NA", "Hrf");
+    garis(79, '-');
+    for (k = 0; k < jumlahNilai; k++) {
+        if (cariIndexMhs(nimNilai[k]) == -1 ||
+            cariIndexMatkul(kodeNilai[k]) == -1) {
+            printf("%-3d %-12.12s %-7.7s %6.2f %-3s\n",
+                   k + 1, nimNilai[k], kodeNilai[k], nilaiAkhir[k], nilaiHuruf[k]);
+        }
+    }
+    garis(79, '=');
+
+    if (!konfirmasi("  Hapus semua data tertinggal ini? (y/n) : ")) {
+        printf("  Pembersihan dibatalkan.\n");
+        return;
+    }
+
+    for (k = jumlahNilai - 1; k >= 0; k--) {
+        if (cariIndexMhs(nimNilai[k]) == -1 ||
+            cariIndexMatkul(kodeNilai[k]) == -1) {
+            hapusNilaiIndex(k);
+        }
+    }
+    hitungIP();
+    printf("\n  [OK] %d data tertinggal berhasil dihapus.\n", jumlah);
+}
+
 void hapusNilai(void)
 {
     char nimIn[20], kodeIn[15];
     int  iM, iK, k;
+    int  pilih;
 
     bersihLayar();
     judul("HAPUS DATA PENILAIAN");
@@ -450,6 +497,21 @@ void hapusNilai(void)
         jeda();
         return;
     }
+
+    printf("  1. Hapus nilai berdasarkan NIM + kode matkul\n");
+    printf("  2. Bersihkan semua data tertinggal\n");
+    printf("  0. Kembali\n\n");
+    pilih = bacaInt("  Pilih menu : ", 0, 2);
+
+    if (pilih == 0) {
+        return;
+    }
+    if (pilih == 2) {
+        bersihkanNilaiTertinggal();
+        jeda();
+        return;
+    }
+
     if (!pilihMhsMatkul(nimIn, kodeIn, &iM, &iK)) {
         jeda();
         return;

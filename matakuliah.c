@@ -139,11 +139,19 @@ void hapusMatkul(void) {
         return;
     }
 
+    /* hapus semua nilai dengan kode ini lebih dulu (telusuri dari belakang) */
+    for (i = jumlahNilai - 1; i >= 0; i--) {
+        if (strcmp(kodeNilai[i], kodeCari) == 0) {
+            hapusNilaiIndex(i);
+        }
+    }
+
     for (i = idx; i < jumlahMatkul - 1; i++) {
         strcpy(kodeMatkul[i], kodeMatkul[i + 1]);
         strcpy(namaMatkul[i], namaMatkul[i + 1]);
         sks[i] = sks[i + 1];
     }
     jumlahMatkul--;
+    hitungIP();
     printf("Mata kuliah berhasil dihapus.\n");
 }
