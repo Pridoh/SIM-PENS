@@ -219,7 +219,8 @@ void isiDataContoh(void) {
     strcpy(nim[2], "242660003"); strcpy(nama[2], "Budi");  strcpy(jurusan[2], "Informatika"); angkatan[2] = 2024;
     jumlahMahasiswa = 3;
     for (i = 0; i < jumlahMahasiswa; i++) {
-        tambahAkun(nim[i], nim[i], "mahasiswa");   /* username & password awal = NIM */
+        /* akun demo saja: password awal = NIM. Mahasiswa baru memakai password pilihan dosen. */
+        tambahAkun(nim[i], nim[i], "mahasiswa");
     }
 
     /* Mata kuliah */

@@ -44,6 +44,7 @@ void profilMahasiswa(int idx) {
 /* 1 + 10. Tambah data mahasiswa dengan validasi NIM unik */
 void tambahMahasiswa(void) {
     char nimBaru[20], namaBaru[50], jurusanBaru[50];
+    char passBaru[30], passUlang[30];
     int angkatanBaru;
 
     if (jumlahMahasiswa >= MAX_MHS) {
@@ -56,9 +57,29 @@ void tambahMahasiswa(void) {
         printf("Gagal: NIM %s sudah terdaftar (duplikat).\n", nimBaru);
         return;
     }
+    if (cariIndexUser(nimBaru) != -1) {
+        printf("Gagal: NIM %s sudah dipakai sebagai username akun lain.\n", nimBaru);
+        return;
+    }
+    if (jumlahUser >= MAX_USER) {
+        printf("Gagal: kapasitas akun penuh (maksimal %d).\n", MAX_USER);
+        return;
+    }
+
     bacaStringWajib("Nama     : ", namaBaru, sizeof(namaBaru));
     bacaStringWajib("Jurusan  : ", jurusanBaru, sizeof(jurusanBaru));
     angkatanBaru = bacaInt("Angkatan (2000-2100) : ", 2000, 2100);
+
+    bacaStringWajib("Password awal (min. 6 karakter) : ", passBaru, sizeof(passBaru));
+    if (strlen(passBaru) < 6) {
+        printf("Gagal: password minimal 6 karakter.\n");
+        return;
+    }
+    bacaStringWajib("Ulangi password : ", passUlang, sizeof(passUlang));
+    if (strcmp(passBaru, passUlang) != 0) {
+        printf("Gagal: konfirmasi password tidak cocok.\n");
+        return;
+    }
 
     /* simpan ke posisi jumlahMahasiswa di setiap array */
     strcpy(nim[jumlahMahasiswa], nimBaru);
@@ -67,7 +88,12 @@ void tambahMahasiswa(void) {
     angkatan[jumlahMahasiswa] = angkatanBaru;
     ipMhs[jumlahMahasiswa] = 0.0f;       /* diisi nanti oleh hitungIP() */
     jumlahMahasiswa++;
-    tambahAkun(nimBaru, nimBaru, "mahasiswa");
+
+    if (!tambahAkun(nimBaru, passBaru, "mahasiswa")) {
+        jumlahMahasiswa--;               /* batalkan data mahasiswa */
+        printf("Gagal: akun login tidak bisa dibuat. Data mahasiswa dibatalkan.\n");
+        return;
+    }
 
     printf("Data mahasiswa berhasil ditambahkan.\n");
 }

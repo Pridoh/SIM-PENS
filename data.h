@@ -84,6 +84,7 @@ void menuMahasiswa(void);
 int  cariIndexUser(const char user[]);
 int  tambahAkun(const char user[], const char pass[], const char peran[]);   /* 1 = berhasil */
 void hapusAkun(const char user[]);
+void gantiPassword(void);
 
 /* ===================== PROTOTYPE: mahasiswa.c (Anggota 2) ===================== */
 void tambahMahasiswa(void);

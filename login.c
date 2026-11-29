@@ -49,6 +49,43 @@ void hapusAkun(const char user[]) {
     }
 }
 
+/* Ganti password akun yang sedang login (dosen maupun mahasiswa). */
+void gantiPassword(void) {
+    char lama[30], baru[30], ulang[30];
+
+    if (userAktif < 0 || userAktif >= jumlahUser) {
+        printf("  [!] Tidak ada akun yang sedang login.\n");
+        return;
+    }
+
+    printf("  Akun : %s\n\n", username[userAktif]);
+
+    bacaStringWajib("  Password lama : ", lama, sizeof(lama));
+    if (strcmp(password[userAktif], lama) != 0) {
+        printf("  [!] Password lama salah. Ganti password dibatalkan.\n");
+        return;
+    }
+
+    bacaStringWajib("  Password baru (min. 6 karakter) : ", baru, sizeof(baru));
+    if (strlen(baru) < 6) {
+        printf("  [!] Password baru minimal 6 karakter.\n");
+        return;
+    }
+    if (strcmp(baru, lama) == 0) {
+        printf("  [!] Password baru tidak boleh sama dengan password lama.\n");
+        return;
+    }
+
+    bacaStringWajib("  Ulangi password baru : ", ulang, sizeof(ulang));
+    if (strcmp(baru, ulang) != 0) {
+        printf("  [!] Konfirmasi password tidak cocok.\n");
+        return;
+    }
+
+    strcpy(password[userAktif], baru);
+    printf("  [OK] Password berhasil diganti.\n");
+}
+
 /* ===================== LOGIN ===================== */
 void login(void) {
     char user[30], pass[30];
@@ -64,13 +101,16 @@ void login(void) {
         bacaStringWajib("Password : ", pass, 30);
         idx = cariIndexUser(user);
 
-        if (idx != -1 && statusBlokir[idx] == 1) {
-            printf("\n[!] Akun \"%s\" sedang DIBLOKIR. Hubungi dosen untuk membuka blokir.\n", user);
-            jeda();
-            return;
-        }
-
+        /* Cek kredensial dulu, baru status blokir. Dengan urutan ini,
+         * orang yang tidak tahu password tidak bisa menebak akun mana
+         * yang terdaftar atau sedang diblokir. */
         if (idx != -1 && strcmp(password[idx], pass) == 0) {
+            if (statusBlokir[idx] == 1) {
+                printf("\n[!] Akun \"%s\" sedang DIBLOKIR. Hubungi dosen untuk membuka blokir.\n", user);
+                jeda();
+                return;
+            }
+
             gagalLogin[idx] = 0;
             userAktif = idx;
             printf("\nLogin berhasil. Selamat datang, %s!\n", username[idx]);
@@ -87,9 +127,18 @@ void login(void) {
 
         /* login gagal */
         percobaan++;
-        if (idx != -1) {
+        if (idx != -1 && statusBlokir[idx] == 1) {
+            /* sudah diblokir: jangan menambah hitungan lagi,
+             * cukup tampilkan pesan umum seperti password salah */
+        } else if (idx != -1) {
             gagalLogin[idx]++;
             if (gagalLogin[idx] >= MAX_GAGAL_LOGIN) {
+                if (strcmp(role[idx], "dosen") == 0) {
+                    gagalLogin[idx] = 0;
+                    printf("\n[!] Percobaan login habis. Akun dosen tidak diblokir; silakan coba lagi.\n");
+                    jeda();
+                    return;
+                }
                 statusBlokir[idx] = 1;
                 printf("\n[!] Gagal login %d kali berturut-turut. Akun \"%s\" DIBLOKIR.\n",
                        MAX_GAGAL_LOGIN, user);
@@ -243,8 +292,9 @@ void menuDosen(void) {
         printf("  7. Ranking Mahasiswa\n");
         printf("  8. Laporan Nilai\n");
         printf("  9. Buka Blokir Akun\n");
+        printf("  10. Ganti Password\n");
         printf("  0. Logout\n\n");
-        pilih = bacaInt("Pilih menu: ", 0, 9);
+        pilih = bacaInt("Pilih menu: ", 0, 10);
 
         switch (pilih) {
             case 1: menuDataMahasiswa(); break;
@@ -268,6 +318,7 @@ void menuDosen(void) {
                 jeda();
                 break;
             case 9: bukaBlokir(); break;
+            case 10: bersihLayar(); judul("GANTI PASSWORD"); gantiPassword(); jeda(); break;
             case 0:
                 printf("\nLogout berhasil.\n");
                 jeda();
@@ -322,8 +373,9 @@ void menuMahasiswa(void) {
         printf("  3. Nilai (rincian komponen)\n");
         printf("  4. Nilai Akhir\n");
         printf("  5. Indeks Prestasi\n");
+        printf("  6. Ganti Password\n");
         printf("  0. Logout\n\n");
-        pilih = bacaInt("Pilih menu: ", 0, 5);
+        pilih = bacaInt("Pilih menu: ", 0, 6);
 
         switch (pilih) {
             case 1: bersihLayar(); judul("PROFIL MAHASISWA"); profilMahasiswa(idx); jeda(); break;
@@ -331,6 +383,7 @@ void menuMahasiswa(void) {
             case 3: bersihLayar(); judul("RINCIAN NILAI KOMPONEN"); tampilNilaiMahasiswa(idx); jeda(); break;
             case 4: bersihLayar(); judul("NILAI AKHIR"); tampilNilaiAkhirMahasiswa(idx); jeda(); break;
             case 5: bersihLayar(); judul("INDEKS PRESTASI SEMESTER"); tampilIPMahasiswa(idx); jeda(); break;
+            case 6: bersihLayar(); judul("GANTI PASSWORD"); gantiPassword(); jeda(); break;
             case 0:
                 printf("\nLogout berhasil.\n");
                 jeda();
