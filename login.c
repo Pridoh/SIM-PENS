@@ -220,16 +220,18 @@ static void menuDataMatkul(void) {
         judul("DATA MATA KULIAH");
         printf("  1. Tambah Mata Kuliah\n");
         printf("  2. Tampil Semua Mata Kuliah\n");
-        printf("  3. Ubah Mata Kuliah\n");
-        printf("  4. Hapus Mata Kuliah\n");
+        printf("  3. Cari Mata Kuliah\n");
+        printf("  4. Ubah Mata Kuliah\n");
+        printf("  5. Hapus Mata Kuliah\n");
         printf("  0. Kembali\n\n");
-        pilih = bacaInt("Pilih menu: ", 0, 4);
+        pilih = bacaInt("Pilih menu: ", 0, 5);
 
         switch (pilih) {
             case 1: tambahMatkul(); break;
             case 2: bersihLayar(); judul("DAFTAR MATA KULIAH"); tampilMatkul(); jeda(); break;
-            case 3: ubahMatkul(); break;
-            case 4: hapusMatkul(); break;
+            case 3: bersihLayar(); judul("CARI MATA KULIAH"); cariMatkul(); jeda(); break;
+            case 4: ubahMatkul(); break;
+            case 5: hapusMatkul(); break;
         }
     } while (pilih != 0);
 }
