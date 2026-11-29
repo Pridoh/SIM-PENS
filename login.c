@@ -302,21 +302,9 @@ void menuDosen(void) {
             case 3: inputNilai(); break;
             case 4: editNilai(); break;
             case 5: hapusNilai(); break;
-            case 6:
-                bersihLayar(); judul("REKAP NILAI");
-                tampilNilai();
-                jeda();
-                break;
-            case 7:
-                bersihLayar(); judul("RANKING MAHASISWA");
-                rankingMahasiswa();
-                jeda();
-                break;
-            case 8:
-                bersihLayar(); judul("LAPORAN HASIL PENILAIAN");
-                laporanNilai();
-                jeda();
-                break;
+            case 6: tampilNilai(); break;
+            case 7: rankingMahasiswa(); break;
+            case 8: laporanNilai(); break;
             case 9: bukaBlokir(); break;
             case 10: bersihLayar(); judul("GANTI PASSWORD"); gantiPassword(); jeda(); break;
             case 0:

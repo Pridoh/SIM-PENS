@@ -144,7 +144,6 @@ void hitungNilai(void)
     for (k = 0; k < jumlahNilai; k++)
         hitungSatuNilai(k);
     hitungIP();
-    printf("  %d data nilai berhasil dihitung ulang.\n", jumlahNilai);
 }
 
 /* ================================================================== */

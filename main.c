@@ -273,4 +273,6 @@ int main(void) {
                 break;
         }
     } while (pilih != 0);
+
+    return 0;
 }
