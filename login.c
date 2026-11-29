@@ -369,7 +369,7 @@ void menuMahasiswa(void) {
 
         switch (pilih) {
             case 1: bersihLayar(); judul("PROFIL MAHASISWA"); profilMahasiswa(idx); jeda(); break;
-            case 2: bersihLayar(); judul("DAFTAR MATA KULIAH"); tampilMatkul(); jeda(); break;
+            case 2: bersihLayar(); judul("MATA KULIAH & STATUS NILAI"); tampilMatkulMahasiswa(idx); jeda(); break;
             case 3: bersihLayar(); judul("RINCIAN NILAI KOMPONEN"); tampilNilaiMahasiswa(idx); jeda(); break;
             case 4: bersihLayar(); judul("NILAI AKHIR"); tampilNilaiAkhirMahasiswa(idx); jeda(); break;
             case 5: bersihLayar(); judul("INDEKS PRESTASI SEMESTER"); tampilIPMahasiswa(idx); jeda(); break;

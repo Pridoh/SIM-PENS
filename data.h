@@ -98,6 +98,7 @@ void profilMahasiswa(int idx);
 /* ===================== PROTOTYPE: matakuliah.c (Anggota 2) ===================== */
 void tambahMatkul(void);
 void tampilMatkul(void);
+void tampilMatkulMahasiswa(int idx);
 void cariMatkul(void);
 void ubahMatkul(void);
 void hapusMatkul(void);

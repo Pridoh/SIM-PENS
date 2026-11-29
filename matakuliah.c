@@ -76,6 +76,38 @@ void tampilMatkul(void) {
     printf("Total: %d mata kuliah, %d SKS\n", jumlahMatkul, totalSks);
 }
 
+/* Tampilan mata kuliah untuk mahasiswa: semua matkul + status nilainya. */
+void tampilMatkulMahasiswa(int idx) {
+    int m, k, totalSks = 0, sksDinilai = 0;
+
+    if (idx < 0 || idx >= jumlahMahasiswa) {
+        printf("  [!] Data mahasiswa tidak ditemukan.\n");
+        return;
+    }
+    if (jumlahMatkul == 0) {
+        printf("  Belum ada data mata kuliah.\n");
+        return;
+    }
+
+    garis(79, '=');
+    printf("%-6s %-34s %4s  %s\n", "Kode", "Nama Mata Kuliah", "SKS", "Status");
+    garis(79, '-');
+    for (m = 0; m < jumlahMatkul; m++) {
+        totalSks += sks[m];
+        k = cariIndexNilai(nim[idx], kodeMatkul[m]);
+        if (k != -1) {
+            printf("%-6.6s %-34.34s %4d  Sudah dinilai - NA %.2f (%s)\n",
+                   kodeMatkul[m], namaMatkul[m], sks[m], nilaiAkhir[k], nilaiHuruf[k]);
+            sksDinilai += sks[m];
+        } else {
+            printf("%-6.6s %-34.34s %4d  Belum ada nilai\n",
+                   kodeMatkul[m], namaMatkul[m], sks[m]);
+        }
+    }
+    garis(79, '=');
+    printf("  Total SKS sudah dinilai : %d dari %d\n", sksDinilai, totalSks);
+}
+
 /* Cari mata kuliah berdasarkan kode atau nama */
 void cariMatkul(void) {
     int pilih, i, ketemu = 0;
