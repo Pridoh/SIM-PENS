@@ -204,11 +204,23 @@ static void menuDataMahasiswa(void) {
         pilih = bacaInt("Pilih menu: ", 0, 5);
 
         switch (pilih) {
-            case 1: tambahMahasiswa(); jeda(); break;
+            case 1:
+                bersihLayar(); judul("TAMBAH MAHASISWA");
+                tampilMahasiswa(); printf("\n");
+                tambahMahasiswa(); jeda();
+                break;
             case 2: bersihLayar(); judul("DAFTAR MAHASISWA"); tampilMahasiswa(); jeda(); break;
             case 3: bersihLayar(); judul("CARI MAHASISWA"); cariMahasiswa(); jeda(); break;
-            case 4: ubahMahasiswa(); jeda(); break;
-            case 5: hapusMahasiswa(); jeda(); break;
+            case 4:
+                bersihLayar(); judul("UBAH DATA MAHASISWA");
+                tampilMahasiswa(); printf("\n");
+                ubahMahasiswa(); jeda();
+                break;
+            case 5:
+                bersihLayar(); judul("HAPUS MAHASISWA");
+                tampilMahasiswa(); printf("\n");
+                hapusMahasiswa(); jeda();
+                break;
         }
     } while (pilih != 0);
 }
@@ -227,11 +239,23 @@ static void menuDataMatkul(void) {
         pilih = bacaInt("Pilih menu: ", 0, 5);
 
         switch (pilih) {
-            case 1: tambahMatkul(); jeda(); break;
+            case 1:
+                bersihLayar(); judul("TAMBAH MATA KULIAH");
+                tampilMatkul(); printf("\n");
+                tambahMatkul(); jeda();
+                break;
             case 2: bersihLayar(); judul("DAFTAR MATA KULIAH"); tampilMatkul(); jeda(); break;
             case 3: bersihLayar(); judul("CARI MATA KULIAH"); cariMatkul(); jeda(); break;
-            case 4: ubahMatkul(); jeda(); break;
-            case 5: hapusMatkul(); jeda(); break;
+            case 4:
+                bersihLayar(); judul("UBAH DATA MATA KULIAH");
+                tampilMatkul(); printf("\n");
+                ubahMatkul(); jeda();
+                break;
+            case 5:
+                bersihLayar(); judul("HAPUS MATA KULIAH");
+                tampilMatkul(); printf("\n");
+                hapusMatkul(); jeda();
+                break;
         }
     } while (pilih != 0);
 }
