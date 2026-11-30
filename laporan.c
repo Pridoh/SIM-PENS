@@ -12,7 +12,7 @@
 #include <string.h>
 #include "data.h"
 
-static const char DAFTAR_HURUF[7] = { "A", "B+", "B", "C+", "C", "D", "E" };
+static const char *DAFTAR_HURUF[7] = { "A", "B+", "B", "C+", "C", "D", "E" };
 static const float BOBOT_HURUF[7]  = { 4.0f, 3.5f, 3.0f, 2.5f, 2.0f, 1.0f, 0.0f };
 
 /* ================================================================== */
