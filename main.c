@@ -42,11 +42,7 @@ int   jumlahNilai = 0;
 
 /* ===================== ALAT BANTU TAMPILAN ===================== */
 void bersihLayar(void) {
-#ifdef _WIN32
     system("cls");
-#else
-    system("clear");
-#endif
 }
 
 void garis(int panjang, char karakter) {
@@ -108,15 +104,26 @@ void bacaStringWajib(const char prompt[], char hasil[], int maks) {
 
 int bacaInt(const char prompt[], int min, int max) {
     char buf[40];
-    char sisa;
-    int nilai;
+    int i, nilai, valid;
 
     while (1) {
         bacaString(prompt, buf, 40);
-        if (sscanf(buf, "%d %c", &nilai, &sisa) == 1) {
-            if (nilai >= min && nilai <= max) {
-                return nilai;
+
+        nilai = 0;
+        valid = 1;
+        if (buf[0] == '\0') {
+            valid = 0;
+        }
+        for (i = 0; buf[i] != '\0'; i++) {
+            if (buf[i] < '0' || buf[i] > '9') {
+                valid = 0;                        /* ada karakter bukan angka */
+            } else {
+                nilai = nilai * 10 + (buf[i] - '0');
             }
+        }
+
+        if (valid == 1 && nilai >= min && nilai <= max) {
+            return nilai;
         }
         printf("  [!] Masukkan angka bulat antara %d - %d.\n", min, max);
     }
@@ -124,18 +131,26 @@ int bacaInt(const char prompt[], int min, int max) {
 
 int bacaIntEdit(const char prompt[], int lama, int min, int max) {
     char buf[40];
-    char sisa;
-    int nilai;
+    int i, nilai, valid;
 
     while (1) {
         bacaString(prompt, buf, 40);
         if (buf[0] == '\0') {
-            return lama;
+            return lama;                          /* cuma Enter = nilai lama */
         }
-        if (sscanf(buf, "%d %c", &nilai, &sisa) == 1) {
-            if (nilai >= min && nilai <= max) {
-                return nilai;
+
+        nilai = 0;
+        valid = 1;
+        for (i = 0; buf[i] != '\0'; i++) {
+            if (buf[i] < '0' || buf[i] > '9') {
+                valid = 0;                        /* ada karakter bukan angka */
+            } else {
+                nilai = nilai * 10 + (buf[i] - '0');
             }
+        }
+
+        if (valid == 1 && nilai >= min && nilai <= max) {
+            return nilai;
         }
         printf("  [!] Masukkan angka bulat antara %d - %d (atau Enter untuk tetap).\n", min, max);
     }
@@ -153,16 +168,45 @@ static void komaKeTitik(char s[]) {
 
 float bacaFloat(const char prompt[], float min, float max) {
     char buf[40];
-    char sisa;
-    float nilai;
+    int i, adaTitik, jumlahDigit, valid;
+    float nilai, pecahan, pembagi;
 
     while (1) {
         bacaString(prompt, buf, 40);
-        komaKeTitik(buf);
-        if (sscanf(buf, "%f %c", &nilai, &sisa) == 1) {
-            if (nilai >= min && nilai <= max) {
-                return nilai;
+        komaKeTitik(buf);                         /* "85,5" -> "85.5" */
+
+        nilai = 0.0f;
+        pecahan = 0.0f;
+        pembagi = 1.0f;
+        adaTitik = 0;
+        jumlahDigit = 0;
+        valid = 1;
+
+        for (i = 0; buf[i] != '\0'; i++) {
+            if (buf[i] == '.') {
+                if (adaTitik == 1) {
+                    valid = 0;                    /* titik kedua */
+                }
+                adaTitik = 1;
+            } else if (buf[i] >= '0' && buf[i] <= '9') {
+                if (adaTitik == 0) {
+                    nilai = nilai * 10.0f + (buf[i] - '0');
+                } else {
+                    pembagi = pembagi * 10.0f;
+                    pecahan = pecahan + (buf[i] - '0') / pembagi;
+                }
+                jumlahDigit++;
+            } else {
+                valid = 0;                        /* bukan angka, bukan titik */
             }
+        }
+        if (jumlahDigit == 0) {
+            valid = 0;                            /* kosong atau cuma titik */
+        }
+
+        nilai = nilai + pecahan;
+        if (valid == 1 && nilai >= min && nilai <= max) {
+            return nilai;
         }
         printf("  [!] Masukkan angka antara %.0f - %.0f.\n", min, max);
     }
@@ -170,19 +214,48 @@ float bacaFloat(const char prompt[], float min, float max) {
 
 float bacaFloatEdit(const char prompt[], float lama, float min, float max) {
     char buf[40];
-    char sisa;
-    float nilai;
+    int i, adaTitik, jumlahDigit, valid;
+    float nilai, pecahan, pembagi;
 
     while (1) {
         bacaString(prompt, buf, 40);
         if (buf[0] == '\0') {
-            return lama;
+            return lama;                          /* cuma Enter = nilai lama */
         }
-        komaKeTitik(buf);
-        if (sscanf(buf, "%f %c", &nilai, &sisa) == 1) {
-            if (nilai >= min && nilai <= max) {
-                return nilai;
+        komaKeTitik(buf);                         /* "85,5" -> "85.5" */
+
+        nilai = 0.0f;
+        pecahan = 0.0f;
+        pembagi = 1.0f;
+        adaTitik = 0;
+        jumlahDigit = 0;
+        valid = 1;
+
+        for (i = 0; buf[i] != '\0'; i++) {
+            if (buf[i] == '.') {
+                if (adaTitik == 1) {
+                    valid = 0;                    /* titik kedua */
+                }
+                adaTitik = 1;
+            } else if (buf[i] >= '0' && buf[i] <= '9') {
+                if (adaTitik == 0) {
+                    nilai = nilai * 10.0f + (buf[i] - '0');
+                } else {
+                    pembagi = pembagi * 10.0f;
+                    pecahan = pecahan + (buf[i] - '0') / pembagi;
+                }
+                jumlahDigit++;
+            } else {
+                valid = 0;                        /* bukan angka, bukan titik */
             }
+        }
+        if (jumlahDigit == 0) {
+            valid = 0;                            /* kosong atau cuma titik */
+        }
+
+        nilai = nilai + pecahan;
+        if (valid == 1 && nilai >= min && nilai <= max) {
+            return nilai;
         }
         printf("  [!] Masukkan angka antara %.0f - %.0f (atau Enter untuk tetap).\n", min, max);
     }
@@ -252,9 +325,7 @@ int main(void) {
     /* akun dosen bawaan */
     tambahAkun("dosen", "dosen123", "dosen");
 
-#if ISI_DATA_CONTOH
     isiDataContoh();
-#endif
 
     do {
         bersihLayar();

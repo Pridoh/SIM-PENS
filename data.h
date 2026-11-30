@@ -23,9 +23,6 @@
 
 #define NILAI_LULUS     60.0f   /* Nilai akhir minimal untuk dinyatakan lulus (grade C) */
 
-/* 1 = program diisi data contoh saat dijalankan (untuk demo), 0 = mulai kosong */
-#define ISI_DATA_CONTOH 1
-
 /* ===================== A. ARRAY AKUN PENGGUNA ===================== */
 extern char username[MAX_USER][30];
 extern char password[MAX_USER][30];
