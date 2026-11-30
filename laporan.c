@@ -12,8 +12,13 @@
 #include <string.h>
 #include "data.h"
 
-static const char *DAFTAR_HURUF[7] = { "A", "B+", "B", "C+", "C", "D", "E" };
-static const float BOBOT_HURUF[7]  = { 4.0f, 3.5f, 3.0f, 2.5f, 2.0f, 1.0f, 0.0f };
+static const char DAFTAR_HURUF[7][3] = {
+    "A", "B+", "B", "C+", "C", "D", "E"
+};
+
+static const float BOBOT_HURUF[7] = {
+    4.0f, 3.5f, 3.0f, 2.5f, 2.0f, 1.0f, 0.0f
+};
 
 /* ================================================================== */
 /*                      FUNGSI BANTU (internal)                       */
@@ -191,6 +196,8 @@ static void rankingMatkul(void)
         return;
     }
 
+    daftarMatkulRingkas();
+    printf("\n");
     bacaStringWajib("  Kode Mata Kuliah : ", kode, 15);
     keHurufBesar(kode);
     m = cariIndexMatkul(kode);
@@ -373,6 +380,8 @@ static void transkripMahasiswa(void)
         return;
     }
 
+    daftarMahasiswaRingkas();
+    printf("\n");
     bacaStringWajib("  NIM Mahasiswa : ", nimIn, 20);
     idx = cariIndexMhs(nimIn);
     if (idx == -1) {
